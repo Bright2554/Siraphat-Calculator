@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Simple Calculator — Styled with History</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Poppins:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  
+  <div class="bg">
+    <div class="blob blob-1" aria-hidden="true"></div>
+    <div class="blob blob-2" aria-hidden="true"></div>
+    <div class="blob blob-3" aria-hidden="true"></div>
+  </div>
+
+  <main class="page">
+    <div class="calculator" id="calculatorContainer" role="application" aria-labelledby="calcTitle">
+      <h1 class="title" id="calcTitle">Bright's Calculator</h1>
+
+      <p class="subtitle">Perform addition, subtraction, multiplication and division.</p>
+
+      <div class="field">
+        <label for="input1">First Number:</label>
+        <input id="input1" type="number" step="any" placeholder="Enter first number" autocomplete="off" />
+      </div>
+
+      <div class="field">
+        <label for="input2">Second Number:</label>
+        <input id="input2" type="number" step="any" placeholder="Enter second number" autocomplete="off" />
+      </div>
+
+      <div class="buttons" role="group" aria-label="Math operations">
+        <button id="addBtn" class="op add" onclick="handleAdd()">＋ Add</button>
+        <button id="subtractBtn" class="op subtract" onclick="handleSubtract()">− Subtract</button>
+        <button id="multiplyBtn" class="op multiply" onclick="handleMultiply()">× Multiply</button>
+        <button id="divideBtn" class="op divide" onclick="handleDivide()">÷ Divide</button>
+      </div>
+
+      <div class="result-area" aria-live="polite" aria-atomic="true">
+        <div class="result-label">Result</div>
+        <div class="result-bubble">
+          <span id="resultDisplay">—</span>
+        </div>
+      </div>
+
+      <div class="note">
+        Tip: Use decimals and negative numbers. Division by zero is handled.
+      </div>
+
+      <!-- history panel -->
+      <section class="history" aria-labelledby="historyTitle">
+        <div class="history-header">
+          <h3 id="historyTitle">History</h3>
+          <button id="clearHistoryBtn" class="clear-history" title="Clear history">Clear history</button>
+        </div>
+        <div id="historyList" class="history-list" role="list" aria-live="polite">
+         
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
